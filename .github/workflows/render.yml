@@ -1,0 +1,16 @@
+name: 离线渲染验证
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: 准备唯一输出目录
+        run: sudo install -d -o "$USER" /output
+      - name: 禁止程序网络访问并双跑离线 wheel
+        run: python tests/test_entry.py

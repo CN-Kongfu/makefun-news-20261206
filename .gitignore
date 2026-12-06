@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+validation-private/
+transcripts/
+wallet.json
+delegation.txt
