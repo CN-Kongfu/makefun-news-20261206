@@ -15,7 +15,14 @@
 
 首轮 kit 仅 `thinking_reproduces` 失败：自动生成的来源文档不计为代理逐行亲写内容。代理直接编写来源表后，保留原始日志，重新打包复检，结果为 **`ok: true`、`failed: []`**。该轮认定 532 / 681 行为亲写，占 78.1%；入口有 306 行亲写，由五条实际写入或修改消息构成，超过至少两次的要求。最终提交仍会对 commit 和完整归档再检查。
 
-Windows 无可用 Docker 或 Linux WSL 发行版，因此这里没有声称本机运行过 Linux wheel。GitHub Actions 的 Ubuntu / Python 3.13 工作流强制使用随附 wheel，执行两次网络受限渲染和异常清理检查；该结果须以实际运行记录为准。平台还会在无网络、独立的两个 Linux 沙箱各执行一次。不同平台的 PNG 字节可能不同，不能将 Windows 预览哈希当作未经验证的平台产物哈希。
+Windows 本机无可用 Docker 或 Linux WSL 发行版。已由 [GitHub Actions 实际运行](https://github.com/CN-Kongfu/makefun-news-20261206/actions/runs/47672895335) 补足 Linux 验证：Ubuntu / Python 3.13 强制使用随附 wheel，两次网络受限渲染均成功，异常清理检查也通过。该次执行的代码提交为 `87503f22e979cb1863219776f39cd87f3d511ed9`。
+
+- Linux 两次 SHA-256：`b2719185633139b37d10b79161b42a77f783f058f4624b8f07aff8d0e8d949e7`。
+- Linux 成品大小：512,261 字节，1024 × 1024。
+- `test_vendor_cleanup_on_exception`：通过。
+- 工作流结果：`completed / success`。
+
+不同平台的 PNG 字节可能不同。上述 Linux CI 哈希和 Windows 仓库预览哈希分别记录，不混称为同一个文件；make.fun 仍会在两个无网络独立沙箱中执行入口，其最终产物与评分以平台结果为准。
 
 ## 真实会话
 
